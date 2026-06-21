@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国际商法复习卷宗 | 知识图谱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAE2;
+  --paper-raised:#F2F3EC;
+  --ink:#1C2B39;
+  --ink-soft:#4B5A67;
+  --ink-faint:#7C8780;
+  --brass:#A1763C;
+  --brass-soft:#C9A06A;
+  --stamp:#9C3B2E;
+  --stamp-soft:#E7CFC8;
+  --teal:#2B6E63;
+  --teal-bg:#DCE7E0;
+  --teal-text:#1B463E;
+  --indigo:#43406B;
+  --indigo-bg:#E1DEEC;
+  --indigo-text:#2B2950;
+  --line:#C9C6B6;
+  --shadow:rgba(28,43,57,0.08);
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1A1F1B;
+    --paper-raised:#222720;
+    --ink:#EDE9DD;
+    --ink-soft:#B9B6A8;
+    --ink-faint:#86837A;
+    --brass:#D6B27C;
+    --brass-soft:#8A6B3E;
+    --stamp:#E08A78;
+    --stamp-soft:#4A2B26;
+    --teal:#7FC2B0;
+    --teal-bg:#1E332C;
+    --teal-text:#A9DCCB;
+    --indigo:#A9A4DE;
+    --indigo-bg:#272447;
+    --indigo-text:#C8C3F0;
+    --line:#3A3F37;
+    --shadow:rgba(0,0,0,0.35);
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans SC",sans-serif;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:"Noto Serif SC",serif;}
+.mono{font-family:"JetBrains Mono",monospace;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  padding:64px 24px 48px;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:920px;
+  margin:0 auto;
+  display:flex;
+  align-items:flex-start;
+  gap:36px;
+  flex-wrap:wrap;
+}
+.hero-text{flex:1 1 420px;}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  letter-spacing:0.12em;
+  color:var(--stamp);
+  text-transform:uppercase;
+}
+.hero h1{
+  font-family:"Noto Serif SC",serif;
+  font-weight:700;
+  font-size:clamp(28px,4vw,40px);
+  margin:10px 0 8px;
+  letter-spacing:0.02em;
+}
+.hero p.lede{
+  color:var(--ink-soft);
+  font-size:15.5px;
+  max-width:54ch;
+  margin:0 0 18px;
+}
+.hero-stats{
+  display:flex;
+  gap:28px;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+.hero-stats div{display:flex;flex-direction:column;}
+.hero-stats .num{font-family:"Noto Serif SC",serif;font-weight:700;font-size:22px;}
+.hero-stats .lab{font-size:12px;color:var(--ink-faint);}
+.stamp{
+  flex:0 0 auto;
+  width:128px;
+  height:128px;
+  border:2.5px solid var(--stamp);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform:rotate(-9deg);
+  position:relative;
+  opacity:0.92;
+}
+.stamp::before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid var(--stamp);
+  border-radius:50%;
+}
+.stamp-text{
+  font-family:"Noto Serif SC",serif;
+  font-weight:700;
+  color:var(--stamp);
+  text-align:center;
+  font-size:15px;
+  line-height:1.35;
+  letter-spacing:0.06em;
+}
+.stamp-text small{display:block;font-size:10px;font-family:"JetBrains Mono",monospace;letter-spacing:0.1em;margin-top:4px;}
+
+/* ---------- layout ---------- */
+.layout{
+  max-width:1180px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:40px;
+  padding:40px 24px 100px;
+  align-items:start;
+}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;}
+  .toc{position:static !important;order:2;}
+}
+.toc{
+  position:sticky;
+  top:24px;
+  border-right:1px solid var(--line);
+  padding-right:20px;
+}
+.toc-title{
+  font-size:11px;
+  letter-spacing:0.1em;
+  color:var(--ink-faint);
+  text-transform:uppercase;
+  margin-bottom:10px;
+  font-family:"JetBrains Mono",monospace;
+}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:tocnum;}
+.toc li{counter-increment:tocnum;margin-bottom:2px;}
+.toc a{
+  display:flex;
+  gap:8px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--ink-soft);
+  font-size:13.5px;
+  padding:6px 4px;
+  border-radius:6px;
+  transition:background .15s, color .15s;
+}
+.toc a:hover{background:var(--paper-raised);color:var(--ink);}
+.toc a::before{
+  content:counter(tocnum,decimal-leading-zero);
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;
+  color:var(--brass);
+  flex:0 0 auto;
+}
+.toc .toc-extra a::before{content:"§";}
+
+main section{margin-bottom:56px;}
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:18px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
+}
+.section-head h2{
+  font-family:"Noto Serif SC",serif;
+  font-size:21px;
+  font-weight:700;
+  margin:0;
+}
+.section-head .tag{
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;
+  color:var(--ink-faint);
+}
+
+/* ---------- overview map ---------- */
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;flex-wrap:wrap;}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.dot.teal{background:var(--teal);}
+.dot.indigo{background:var(--indigo);}
+
+.map-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+@media (max-width:640px){.map-grid{grid-template-columns:1fr 1fr;}}
+.map-card{
+  border-radius:var(--radius);
+  padding:16px 14px;
+  border:1px solid var(--line);
+  cursor:pointer;
+  transition:transform .15s, box-shadow .15s;
+}
+.map-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px var(--shadow);}
+.map-card.teal{background:var(--teal-bg);color:var(--teal-text);}
+.map-card.indigo{background:var(--indigo-bg);color:var(--indigo-text);}
+.map-card .mc-num{font-family:"JetBrains Mono",monospace;font-size:11px;opacity:0.75;}
+.map-card .mc-title{font-family:"Noto Serif SC",serif;font-weight:700;font-size:15.5px;margin:4px 0 3px;}
+.map-card .mc-sub{font-size:12px;opacity:0.85;}
+
+/* ---------- flow ---------- */
+.flow{
+  position:relative;
+  padding-left:30px;
+  max-width:560px;
+}
+.flow::before{
+  content:"";
+  position:absolute;
+  left:9px;
+  top:10px;
+  bottom:10px;
+  width:1px;
+  background:var(--line);
+}
+.flow-step{
+  position:relative;
+  padding:14px 16px 14px 20px;
+  margin-bottom:14px;
+  background:var(--paper-raised);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.flow-step::before{
+  content:"";
+  position:absolute;
+  left:-26px;
+  top:18px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--teal);
+  border:2px solid var(--paper);
+}
+.flow-step.exception::before{background:var(--stamp);}
+.flow-step.exception{border-color:var(--stamp-soft);}
+.flow-step .fs-title{font-weight:500;font-size:14.5px;}
+.flow-step .fs-law{
+  font-family:"JetBrains Mono",monospace;
+  font-size:11.5px;
+  color:var(--ink-faint);
+  margin-top:3px;
+}
+.flow-note{
+  font-size:13px;
+  color:var(--ink-soft);
+  margin-top:10px;
+  padding-left:20px;
+}
+
+/* ---------- dossiers (modules) ---------- */
+.dossier{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  margin-bottom:12px;
+  background:var(--paper-raised);
+  overflow:hidden;
+}
+.dossier summary{
+  list-style:none;
+  cursor:pointer;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.dossier summary::-webkit-details-marker{display:none;}
+.dossier summary .d-num{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;
+  color:var(--brass);
+  border:1px solid var(--brass-soft);
+  border-radius:4px;
+  padding:2px 7px;
+  flex:0 0 auto;
+}
+.dossier summary .d-title{
+  font-family:"Noto Serif SC",serif;
+  font-weight:700;
+  font-size:16px;
+  flex:1 1 auto;
+}
+.dossier summary .d-chevron{
+  flex:0 0 auto;
+  color:var(--ink-faint);
+  transition:transform .2s;
+  font-size:13px;
+}
+.dossier[open] summary .d-chevron{transform:rotate(180deg);}
+.dossier .d-body{
+  padding:0 18px 20px 18px;
+  border-top:1px dashed var(--line);
+  margin-top:0;
+  padding-top:14px;
+}
+.dossier ul.points{margin:0 0 16px;padding-left:20px;}
+.dossier ul.points li{margin-bottom:8px;font-size:14.5px;color:var(--ink);}
+.term-table{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:8px;
+}
+.term-mini{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:8px 10px;
+  background:var(--paper);
+}
+.term-mini .tm-cn{font-weight:500;font-size:13.5px;}
+.term-mini .tm-en{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--brass);display:block;margin:2px 0 4px;}
+.term-mini .tm-def{font-size:12px;color:var(--ink-soft);}
+
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.btn{
+  font-family:"Noto Sans SC",sans-serif;
+  font-size:12.5px;
+  border:1px solid var(--line);
+  background:var(--paper-raised);
+  color:var(--ink);
+  padding:7px 14px;
+  border-radius:7px;
+  cursor:pointer;
+}
+.btn:hover{border-color:var(--brass-soft);}
+
+/* ---------- glossary ---------- */
+.search-wrap{margin-bottom:20px;}
+.search-wrap input{
+  width:100%;
+  max-width:420px;
+  padding:10px 14px;
+  font-size:14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--paper-raised);
+  color:var(--ink);
+  font-family:"Noto Sans SC",sans-serif;
+}
+.search-wrap input:focus{outline:none;border-color:var(--brass);}
+.search-count{font-size:12px;color:var(--ink-faint);margin-top:6px;}
+
+.glossary-group{margin-bottom:26px;}
+.glossary-group h3{
+  font-family:"Noto Serif SC",serif;
+  font-size:14.5px;
+  font-weight:700;
+  margin:0 0 10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.glossary-group h3 .gtag{
+  font-family:"JetBrains Mono",monospace;
+  font-size:10.5px;
+  font-weight:400;
+  padding:1px 7px;
+  border-radius:4px;
+}
+.glossary-group.teal h3 .gtag{background:var(--teal-bg);color:var(--teal-text);}
+.glossary-group.indigo h3 .gtag{background:var(--indigo-bg);color:var(--indigo-text);}
+
+.term-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:8px;
+}
+.term-card{
+  border:1px solid var(--line);
+  border-left-width:3px;
+  border-radius:8px;
+  padding:9px 11px;
+  background:var(--paper-raised);
+}
+.glossary-group.teal .term-card{border-left-color:var(--teal);}
+.glossary-group.indigo .term-card{border-left-color:var(--indigo);}
+.term-card .tc-cn{font-weight:500;font-size:13.5px;}
+.term-card .tc-en{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-faint);display:block;margin:1px 0 5px;}
+.term-card .tc-def{font-size:11.5px;color:var(--ink-soft);}
+
+footer{
+  text-align:center;
+  font-size:12px;
+  color:var(--ink-faint);
+  padding:30px 24px 50px;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">国际商贸专业 · 期末复习卷宗</div>
+      <h1>国际商法复习知识图谱</h1>
+      <p class="lede">把国际商法拆成两条线索：一条是真实交易中会依次用到的"操作主线"（订约→定术语→运输保险→结算→出问题怎么办），一条是托底的"制度保障"（理论、组织形式、产权、WTO规则）。点开下方每个模块查看复习要点和术语，底部是可搜索的全量术语库。</p>
+      <div class="hero-stats">
+        <div><span class="num">12</span><span class="lab">复习模块</span></div>
+        <div><span class="num">90+</span><span class="lab">核心术语</span></div>
+        <div><span class="num">2</span><span class="lab">主线 / 制度</span></div>
+      </div>
+    </div>
+    <div class="stamp">
+      <div class="stamp-text">国际商法<br>复习卷宗<small>REVIEW · 2026</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <nav class="toc">
+    <div class="toc-title">目录</div>
+    <ol>
+      <li><a href="#map">知识体系全景图</a></li>
+      <li><a href="#flow">交易全流程</a></li>
+      <li><a href="#m1">导论：渊源与法系</a></li>
+      <li><a href="#m2">CISG货物买卖</a></li>
+      <li><a href="#m3">Incoterms贸易术语</a></li>
+      <li><a href="#m4">国际货物运输法</a></li>
+      <li><a href="#m5">货物运输保险法</a></li>
+      <li><a href="#m6">支付与结算法</a></li>
+      <li><a href="#m7">票据法</a></li>
+      <li><a href="#m8">代理法与公司法</a></li>
+      <li><a href="#m9">知识产权国际保护</a></li>
+      <li><a href="#m10">产品责任法</a></li>
+      <li><a href="#m11">仲裁与诉讼</a></li>
+      <li><a href="#m12">WTO法律制度</a></li>
+    </ol>
+    <div class="toc-title" style="margin-top:18px;">速查</div>
+    <ol class="toc-extra">
+      <li><a href="#glossary">全量术语库</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section id="map">
+      <div class="section-head"><h2>知识体系全景图</h2><span class="tag">overview</span></div>
+      <div class="legend">
+        <span><i class="dot teal"></i>交易主线 — 做一笔交易会依次踩到的法律环节</span>
+        <span><i class="dot indigo"></i>制度保障 — 背后的规则框架与争议兜底</span>
+      </div>
+      <div class="map-grid">
+        <a class="map-card teal" href="#m2" style="text-decoration:none;"><div class="mc-num">02</div><div class="mc-title">货物买卖</div><div class="mc-sub">CISG国际货物买卖合同</div></a>
+        <a class="map-card teal" href="#m3" style="text-decoration:none;"><div class="mc-num">03</div><div class="mc-title">贸易术语</div><div class="mc-sub">Incoterms 2020十一种术语</div></a>
+        <a class="map-card teal" href="#m4" style="text-decoration:none;"><div class="mc-num">04</div><div class="mc-title">运输法</div><div class="mc-sub">提单与海陆空运输公约</div></a>
+        <a class="map-card teal" href="#m5" style="text-decoration:none;"><div class="mc-num">05</div><div class="mc-title">运输保险法</div><div class="mc-sub">海上保险原则与险别</div></a>
+        <a class="map-card teal" href="#m6" style="text-decoration:none;"><div class="mc-num">06</div><div class="mc-title">支付结算</div><div class="mc-sub">汇付托收信用证UCP600</div></a>
+        <a class="map-card teal" href="#m7" style="text-decoration:none;"><div class="mc-num">07</div><div class="mc-title">票据法</div><div class="mc-sub">汇票本票支票</div></a>
+        <a class="map-card indigo" href="#m1" style="text-decoration:none;"><div class="mc-num">01</div><div class="mc-title">基础理论</div><div class="mc-sub">法律渊源与两大法系</div></a>
+        <a class="map-card indigo" href="#m8" style="text-decoration:none;"><div class="mc-num">08</div><div class="mc-title">商事组织</div><div class="mc-sub">代理法与公司法</div></a>
+        <a class="map-card indigo" href="#m9" style="text-decoration:none;"><div class="mc-num">09</div><div class="mc-title">知识产权</div><div class="mc-sub">TRIPS与国际公约</div></a>
+        <a class="map-card indigo" href="#m10" style="text-decoration:none;"><div class="mc-num">10</div><div class="mc-title">产品责任</div><div class="mc-sub">严格责任与产品缺陷</div></a>
+        <a class="map-card indigo" href="#m11" style="text-decoration:none;"><div class="mc-num">11</div><div class="mc-title">争议解决</div><div class="mc-sub">国际仲裁与诉讼</div></a>
+        <a class="map-card indigo" href="#m12" style="text-decoration:none;"><div class="mc-num">12</div><div class="mc-title">WTO制度</div><div class="mc-sub">GATT/GATS/争端解决</div></a>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="section-head"><h2>国际货物买卖交易全流程</h2><span class="tag">ecosystem</span></div>
+      <p style="color:var(--ink-soft);font-size:14px;max-width:60ch;margin-top:-6px;">同一笔交易里，六个交易主线模块其实是按时间顺序依次发生的——这就是题目里常说的"生态运作机制"。</p>
+      <div class="flow">
+        <div class="flow-step"><div class="fs-title">① 订立国际货物买卖合同</div><div class="fs-law">法律依据：CISG公约 · 模块02</div></div>
+        <div class="flow-step"><div class="fs-title">② 确定国际贸易术语</div><div class="fs-law">法律依据：Incoterms 2020 · 模块03</div></div>
+        <div class="flow-step"><div class="fs-title">③ 安排国际运输</div><div class="fs-law">法律依据：提单 / 海牙维斯比规则等 · 模块04</div></div>
+        <div class="flow-step"><div class="fs-title">④ 办理货物运输保险</div><div class="fs-law">法律依据：海上保险基本原则 / ICC条款 · 模块05</div></div>
+        <div class="flow-step"><div class="fs-title">⑤ 跟单结算与货款收付</div><div class="fs-law">法律依据：UCP600信用证 / URC522托收 · 模块06、07</div></div>
+        <div class="flow-step exception"><div class="fs-title">⑥ 违约救济与争议解决（仅违约时触发）</div><div class="fs-law">法律依据：仲裁协议 / 纽约公约 / 诉讼管辖规则 · 模块11</div></div>
+      </div>
+      <p class="flow-note">提示：①-⑤是正常交易都会走的主线，⑥只在一方违约、单据不符或货损索赔时才会启动——这也是为什么"争议解决"在教材里总是放在最后单独成章。</p>
+    </section>
+
+    <section id="modules">
+      <div class="section-head"><h2>十二模块详解</h2><span class="tag">review</span></div>
+      <div class="toolbar">
+        <button class="btn" onclick="toggleAll(true)">全部展开</button>
+        <button class="btn" onclick="toggleAll(false)">全部折叠</button>
+      </div>
+
+      <details class="dossier" id="m1">
+        <summary><span class="d-num">01</span><span class="d-title">国际商法导论：法律渊源与两大法系</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>国际商法调整跨国商事交易关系，渊源包括：国际条约/公约、国际惯例、国内立法、判例。</li>
+            <li>两大法系比较：大陆法系以成文法为主，法官依法律条文裁判；普通法系以判例法为主，遵循"遵循先例"原则。</li>
+            <li>当事人可通过"意思自治原则"在合同中自行约定准据法；没有约定时，按冲突法规则确定应适用的法律。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">国际条约</span><span class="tm-en">Treaty / Convention</span><span class="tm-def">国家间就商事规则达成的书面协议，是国际商法最主要的渊源。</span></div>
+            <div class="term-mini"><span class="tm-cn">国际惯例</span><span class="tm-en">International Custom / Usage</span><span class="tm-def">长期商业实践形成、被普遍接受的不成文规则，如Incoterms。</span></div>
+            <div class="term-mini"><span class="tm-cn">大陆法系</span><span class="tm-en">Civil Law System</span><span class="tm-def">以成文法典为核心，法官适用法律而非"造法"。</span></div>
+            <div class="term-mini"><span class="tm-cn">普通法系</span><span class="tm-en">Common Law System</span><span class="tm-def">以判例法为核心，强调遵循先例原则。</span></div>
+            <div class="term-mini"><span class="tm-cn">遵循先例</span><span class="tm-en">Stare Decisis</span><span class="tm-def">普通法系下，下级法院须遵循上级法院已有判例的原则。</span></div>
+            <div class="term-mini"><span class="tm-cn">准据法</span><span class="tm-en">Applicable / Governing Law</span><span class="tm-def">经冲突规范指引，最终用来裁判某一涉外法律关系的法律。</span></div>
+            <div class="term-mini"><span class="tm-cn">意思自治原则</span><span class="tm-en">Party Autonomy</span><span class="tm-def">当事人可在合同中自由约定适用何国法律。</span></div>
+            <div class="term-mini"><span class="tm-cn">冲突法</span><span class="tm-en">Conflict of Laws</span><span class="tm-def">用于确定涉外案件应适用哪国法律的法律规则体系。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m2">
+        <summary><span class="d-num">02</span><span class="d-title">国际货物买卖合同法（CISG）</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>CISG（《联合国国际货物销售合同公约》，1980年订立、1988年生效）适用于营业地处于不同缔约国的货物买卖合同；不调整消费者买卖、证券票据、船舶飞机等买卖。</li>
+            <li>合同成立：要约须内容确定且表明受要约人一旦承诺即受约束；承诺采"到达生效"原则；对要约作实质性变更的答复视为反要约（新要约）。</li>
+            <li>卖方义务：按约定时间地点交付货物及单据、移转所有权、保证货物与合同相符（数量、品质、包装）。</li>
+            <li>买方义务：支付价款、受领货物。</li>
+            <li>风险转移：原则上随交货转移，具体时点需结合所选贸易术语判断。</li>
+            <li>违约救济：损害赔偿（适用可预见性规则）、宣告合同无效（须达根本违约程度）、要求实际履行、减价、要求补救履行。</li>
+            <li>第79条"障碍"（不可抗力）可作为免责事由，但须及时通知对方，否则仍需对未通知造成的损失负责。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">CISG</span><span class="tm-en">CISG Convention</span><span class="tm-def">联合国国际货物销售合同公约，国际货物买卖最核心的统一实体法。</span></div>
+            <div class="term-mini"><span class="tm-cn">要约</span><span class="tm-en">Offer</span><span class="tm-def">向特定人发出、内容确定、表明一经承诺即受约束的订约意思表示。</span></div>
+            <div class="term-mini"><span class="tm-cn">承诺</span><span class="tm-en">Acceptance</span><span class="tm-def">受要约人同意要约的意思表示，到达要约人时生效。</span></div>
+            <div class="term-mini"><span class="tm-cn">反要约</span><span class="tm-en">Counter-offer</span><span class="tm-def">对要约内容作实质性变更的答复，视为新要约而非承诺。</span></div>
+            <div class="term-mini"><span class="tm-cn">实质性变更</span><span class="tm-en">Material Alteration</span><span class="tm-def">涉及价格、付款、质量、数量、交货地点时间、责任范围、争议解决方式等的变更。</span></div>
+            <div class="term-mini"><span class="tm-cn">根本违约</span><span class="tm-en">Fundamental Breach</span><span class="tm-def">违约后果使对方实质上丧失了订约期望，是宣告合同无效的前提。</span></div>
+            <div class="term-mini"><span class="tm-cn">预期违约</span><span class="tm-en">Anticipatory Breach</span><span class="tm-def">履行期到来前，一方明显将不履行主要义务的情形。</span></div>
+            <div class="term-mini"><span class="tm-cn">风险转移</span><span class="tm-en">Passing of Risk</span><span class="tm-def">货物意外灭失毁损的风险由卖方转移给买方的时间点。</span></div>
+            <div class="term-mini"><span class="tm-cn">损害赔偿</span><span class="tm-en">Damages</span><span class="tm-def">违约方对守约方因违约所受损失承担的金钱赔偿。</span></div>
+            <div class="term-mini"><span class="tm-cn">可预见性规则</span><span class="tm-en">Foreseeability Rule</span><span class="tm-def">赔偿范围以违约方订约时已预见或应预见的损失为限。</span></div>
+            <div class="term-mini"><span class="tm-cn">宣告合同无效</span><span class="tm-en">Avoidance of Contract</span><span class="tm-def">因根本违约，受害方解除合同义务的救济方式。</span></div>
+            <div class="term-mini"><span class="tm-cn">实际履行</span><span class="tm-en">Specific Performance</span><span class="tm-def">要求违约方继续履行合同约定的义务。</span></div>
+            <div class="term-mini"><span class="tm-cn">减价</span><span class="tm-en">Price Reduction</span><span class="tm-def">货物不符合同时，买方按比例降低应付价款的救济。</span></div>
+            <div class="term-mini"><span class="tm-cn">不可抗力（障碍）</span><span class="tm-en">Exemption / Force Majeure</span><span class="tm-def">CISG第79条规定的、因不可控障碍未能履行义务时的免责事由。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m3">
+        <summary><span class="d-num">03</span><span class="d-title">国际贸易术语（Incoterms 2020）</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>Incoterms由国际商会（ICC）制定，本质是国际惯例，需在合同中明示援引才对双方有约束力。</li>
+            <li>十一种术语分四组：E组（EXW）、F组（FCA / FAS / FOB）、C组（CFR / CIF / CPT / CIP）、D组（DAP / DPU / DDP）。</li>
+            <li>核心区分维度：风险划分点、费用划分、谁办理出口/进口清关、是否强制要求卖方投保（仅CIF、CIP要求）。</li>
+            <li>适用运输方式：FAS、FOB、CFR、CIF仅适用于水上运输；其余术语可用于任何运输方式，含多式联运。</li>
+            <li>记忆技巧：F组（Free，卖方负责到指定地点交货，主运费买方付）vs C组（Cost，卖方负责主运费/保险费，但风险已转移）。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">EXW 工厂交货</span><span class="tm-en">Ex Works</span><span class="tm-def">卖方风险费用最小，在自己场所将货物交给买方处置即完成交货。</span></div>
+            <div class="term-mini"><span class="tm-cn">FCA 货交承运人</span><span class="tm-en">Free Carrier</span><span class="tm-def">卖方在指定地点将货物交给买方指定的承运人。</span></div>
+            <div class="term-mini"><span class="tm-cn">FAS 船边交货</span><span class="tm-en">Free Alongside Ship</span><span class="tm-def">卖方将货物交至装运港船边，仅适用海运/内河水运。</span></div>
+            <div class="term-mini"><span class="tm-cn">FOB 船上交货</span><span class="tm-en">Free On Board</span><span class="tm-def">货物越过船舷/装船完毕时风险转移，仅适用水上运输。</span></div>
+            <div class="term-mini"><span class="tm-cn">CFR 成本加运费</span><span class="tm-en">Cost and Freight</span><span class="tm-def">卖方付主运费但不负责保险，风险在装船时已转移。</span></div>
+            <div class="term-mini"><span class="tm-cn">CIF 成本保险费加运费</span><span class="tm-en">Cost, Insurance and Freight</span><span class="tm-def">卖方付运费并须为货物投保，风险在装船时已转移。</span></div>
+            <div class="term-mini"><span class="tm-cn">CPT 运费付至</span><span class="tm-en">Carriage Paid To</span><span class="tm-def">适用任意运输方式版的CFR，不要求投保。</span></div>
+            <div class="term-mini"><span class="tm-cn">CIP 运费保险费付至</span><span class="tm-en">Carriage and Insurance Paid To</span><span class="tm-def">适用任意运输方式版的CIF，要求按一切险投保。</span></div>
+            <div class="term-mini"><span class="tm-cn">DAP 目的地交货</span><span class="tm-en">Delivered at Place</span><span class="tm-def">卖方负责运至目的地，未卸货，买方办理进口清关。</span></div>
+            <div class="term-mini"><span class="tm-cn">DPU 目的地卸货后交货</span><span class="tm-en">Delivered at Place Unloaded</span><span class="tm-def">卖方负责运至目的地并卸货，是唯一要求卖方卸货的术语。</span></div>
+            <div class="term-mini"><span class="tm-cn">DDP 完税后交货</span><span class="tm-en">Delivered Duty Paid</span><span class="tm-def">卖方责任最大，负责进口清关及缴纳关税后才交货。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m4">
+        <summary><span class="d-num">04</span><span class="d-title">国际货物运输法</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>海运提单兼具三重法律性质：货物收据、运输合同证明、物权凭证（凭提单可转让/提取货物）。</li>
+            <li>国际海上货物运输公约演变：海牙规则（1924，承运人责任轻，含航海过失免责）→海牙维斯比规则（1968，提高赔偿限额）→汉堡规则（1978，加重承运人责任，取消航海过失免责）→鹿特丹规则（2008，尚未生效，扩展至"门到门"运输）。</li>
+            <li>航空运输：华沙公约体系→蒙特利尔公约（1999）统一现代航空运输责任规则。</li>
+            <li>多式联运经营人对全程运输向托运人承担责任，内部可向实际承运区段责任人追偿。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">提单</span><span class="tm-en">Bill of Lading (B/L)</span><span class="tm-def">承运人签发，兼具货物收据、运输合同证明、物权凭证三重性质的单据。</span></div>
+            <div class="term-mini"><span class="tm-cn">物权凭证</span><span class="tm-en">Document of Title</span><span class="tm-def">持有提单即推定享有提取货物的权利，可背书转让。</span></div>
+            <div class="term-mini"><span class="tm-cn">海牙规则</span><span class="tm-en">Hague Rules (1924)</span><span class="tm-def">最早的国际海上运输统一公约，承运人责任最轻。</span></div>
+            <div class="term-mini"><span class="tm-cn">海牙维斯比规则</span><span class="tm-en">Hague-Visby Rules (1968)</span><span class="tm-def">在海牙规则基础上提高了承运人赔偿责任限额。</span></div>
+            <div class="term-mini"><span class="tm-cn">汉堡规则</span><span class="tm-en">Hamburg Rules (1978)</span><span class="tm-def">取消航海过失免责，全面加重承运人责任。</span></div>
+            <div class="term-mini"><span class="tm-cn">鹿特丹规则</span><span class="tm-en">Rotterdam Rules (2008)</span><span class="tm-def">尚未生效，将责任期间扩展至"门到门"全程运输。</span></div>
+            <div class="term-mini"><span class="tm-cn">航海过失免责</span><span class="tm-en">Nautical Fault Exception</span><span class="tm-def">承运人对船长/船员航行或管船过失造成的货损可免责，汉堡规则取消了该免责。</span></div>
+            <div class="term-mini"><span class="tm-cn">蒙特利尔公约</span><span class="tm-en">Montreal Convention (1999)</span><span class="tm-def">统一现行国际航空货物/旅客运输承运人责任规则。</span></div>
+            <div class="term-mini"><span class="tm-cn">多式联运</span><span class="tm-en">Multimodal Transport</span><span class="tm-def">由一个经营人以两种以上运输方式完成全程货物运输。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m5">
+        <summary><span class="d-num">05</span><span class="d-title">国际货物运输保险法</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>海上保险四大基本原则：保险利益原则、最大诚信原则（须如实告知重要事实）、近因原则（以最直接有效的原因判断是否担责）、补偿原则（赔偿不超过实际损失）。</li>
+            <li>协会货物条款（ICC，2009）分A/B/C三档，责任范围由小到大，大致对应原来的平安险、水渍险、一切险。</li>
+            <li>共同海损是为了共同安全而故意、合理处分船货所致的特殊损失和费用，由各受益方按比例分摊；单独海损则由受损一方自行承担或向保险人单独索赔。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">保险利益原则</span><span class="tm-en">Insurable Interest</span><span class="tm-def">投保人对保险标的须有法律承认的利益关系，否则保险无效。</span></div>
+            <div class="term-mini"><span class="tm-cn">最大诚信原则</span><span class="tm-en">Utmost Good Faith</span><span class="tm-def">投保人须如实告知影响承保决定的全部重要事实。</span></div>
+            <div class="term-mini"><span class="tm-cn">近因原则</span><span class="tm-en">Proximate Cause</span><span class="tm-def">以导致损失最直接、最有效的原因来判断保险人是否担责。</span></div>
+            <div class="term-mini"><span class="tm-cn">补偿原则</span><span class="tm-en">Principle of Indemnity</span><span class="tm-def">保险赔偿以填补实际损失为限，不能使被保险人获利。</span></div>
+            <div class="term-mini"><span class="tm-cn">平安险</span><span class="tm-en">FPA</span><span class="tm-def">仅承保全损及特定原因造成的部分损失，保障范围最窄。</span></div>
+            <div class="term-mini"><span class="tm-cn">水渍险</span><span class="tm-en">WA / WPA</span><span class="tm-def">在平安险基础上增加自然灾害造成的部分损失。</span></div>
+            <div class="term-mini"><span class="tm-cn">一切险</span><span class="tm-en">All Risks</span><span class="tm-def">承保范围最广，涵盖除外责任以外的一切外来风险。</span></div>
+            <div class="term-mini"><span class="tm-cn">协会货物条款</span><span class="tm-en">Institute Cargo Clauses (ICC)</span><span class="tm-def">2009年版分A/B/C三档，是目前国际通行的货运保险条款。</span></div>
+            <div class="term-mini"><span class="tm-cn">共同海损</span><span class="tm-en">General Average</span><span class="tm-def">为船货共同安全而故意合理处分所致的损失，由各受益方分摊。</span></div>
+            <div class="term-mini"><span class="tm-cn">单独海损</span><span class="tm-en">Particular Average</span><span class="tm-def">仅某一方遭受的局部损失，由受损方自行承担或单独索赔。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m6">
+        <summary><span class="d-num">06</span><span class="d-title">国际支付与结算法</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>汇付以电汇T/T为主，银行仅作资金划转中介，不审核单据，对买方风险最大（预付情形下）。</li>
+            <li>托收受URC522管辖，分光票托收与跟单托收；跟单托收下，付款交单D/P（先付款后放单）安全性高于承兑交单D/A（先承兑后放单，本质是信用销售）。</li>
+            <li>信用证受UCP600管辖，是开证行以自身信用作出的有条件付款承诺；当事人包括开证申请人、开证行、通知行、受益人，必要时还有保兑行、议付行。</li>
+            <li>信用证两大核心原则：独立抽象性原则（信用证独立于基础贸易合同）、单证相符原则（银行只审核单据表面是否相符，不管货物实际状况）。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">电汇</span><span class="tm-en">T/T (Telegraphic Transfer)</span><span class="tm-def">最常见的汇付方式，银行不参与单据审核。</span></div>
+            <div class="term-mini"><span class="tm-cn">托收</span><span class="tm-en">Collection (URC522)</span><span class="tm-def">出口商通过银行向进口商收取货款的结算方式。</span></div>
+            <div class="term-mini"><span class="tm-cn">付款交单</span><span class="tm-en">D/P</span><span class="tm-def">进口商付款后银行才放单，安全性高于承兑交单。</span></div>
+            <div class="term-mini"><span class="tm-cn">承兑交单</span><span class="tm-en">D/A</span><span class="tm-def">进口商承兑汇票后即可取单，实为赊销，出口商风险较大。</span></div>
+            <div class="term-mini"><span class="tm-cn">信用证</span><span class="tm-en">Letter of Credit (L/C, UCP600)</span><span class="tm-def">开证行以自身信用作出的有条件付款承诺，是最安全的结算方式之一。</span></div>
+            <div class="term-mini"><span class="tm-cn">开证行</span><span class="tm-en">Issuing Bank</span><span class="tm-def">应申请人请求开立信用证、承担第一性付款责任的银行。</span></div>
+            <div class="term-mini"><span class="tm-cn">通知行</span><span class="tm-en">Advising Bank</span><span class="tm-def">将信用证转交受益人、核实信用证表面真实性的银行。</span></div>
+            <div class="term-mini"><span class="tm-cn">保兑行</span><span class="tm-en">Confirming Bank</span><span class="tm-def">在开证行付款承诺基础上加具自身付款保证的银行。</span></div>
+            <div class="term-mini"><span class="tm-cn">议付行</span><span class="tm-en">Negotiating Bank</span><span class="tm-def">买入受益人提交的跟单汇票/单据，提前垫付货款的银行。</span></div>
+            <div class="term-mini"><span class="tm-cn">独立抽象性原则</span><span class="tm-en">Doctrine of Independence</span><span class="tm-def">信用证项下的权利义务独立于基础贸易合同。</span></div>
+            <div class="term-mini"><span class="tm-cn">单证相符原则</span><span class="tm-en">Doctrine of Strict Compliance</span><span class="tm-def">银行只审核单据表面是否与信用证条款一致，不审查货物实际状况。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m7">
+        <summary><span class="d-num">07</span><span class="d-title">票据法</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>三大票据：汇票（出票人命令付款人无条件支付）、本票（出票人自己承诺付款）、支票（以银行为付款人的即期汇票）。</li>
+            <li>主要票据行为：出票、背书（转让票据权利）、承兑（付款人承诺到期付款）、保证。</li>
+            <li>善意持票人依票据无因性原则取得票据权利，不受出票人与前手之间抗辩事由的影响。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">汇票</span><span class="tm-en">Bill of Exchange / Draft</span><span class="tm-def">出票人命令付款人在指定时间无条件支付一定金额的票据。</span></div>
+            <div class="term-mini"><span class="tm-cn">本票</span><span class="tm-en">Promissory Note</span><span class="tm-def">出票人自己承诺向收款人支付一定金额的票据。</span></div>
+            <div class="term-mini"><span class="tm-cn">支票</span><span class="tm-en">Cheque</span><span class="tm-def">以银行为付款人、见票即付的特殊汇票。</span></div>
+            <div class="term-mini"><span class="tm-cn">出票</span><span class="tm-en">Issue</span><span class="tm-def">出票人签发票据并交付给收款人的行为。</span></div>
+            <div class="term-mini"><span class="tm-cn">背书</span><span class="tm-en">Endorsement</span><span class="tm-def">持票人在票据背面签名，将票据权利转让给他人的行为。</span></div>
+            <div class="term-mini"><span class="tm-cn">承兑</span><span class="tm-en">Acceptance</span><span class="tm-def">远期汇票付款人承诺到期无条件付款的行为。</span></div>
+            <div class="term-mini"><span class="tm-cn">善意持票人</span><span class="tm-en">Holder in Due Course</span><span class="tm-def">善意、支付对价取得票据的持票人，享有不受前手抗辩影响的票据权利。</span></div>
+            <div class="term-mini"><span class="tm-cn">票据无因性</span><span class="tm-en">Negotiability / Abstraction</span><span class="tm-def">票据权利义务一经成立即与基础交易关系相分离。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m8">
+        <summary><span class="d-num">08</span><span class="d-title">代理法与公司法</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>代理分类：显名代理（本人身份公开）、隐名代理（本人身份不公开，但相对人知道有本人存在）、未披露本人代理（英美法特有，相对人完全不知有本人）。</li>
+            <li>表见代理：无权代理人因有合理理由使相对人相信其有代理权时，本人需承担授权后果，目的是保护交易安全。</li>
+            <li>公司法比较：有限责任公司（股东以出资额为限担责）vs股份有限公司（资本划分为等额股份，可公开发行）。</li>
+            <li>公司具有独立法人人格，股东原则上仅以出资为限对公司债务负责；但滥用法人独立地位逃避债务的，可"揭开公司面纱"由股东直接担责。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">显名代理</span><span class="tm-en">Disclosed Agency</span><span class="tm-def">代理人以本人名义行事，本人身份完全公开。</span></div>
+            <div class="term-mini"><span class="tm-cn">隐名代理</span><span class="tm-en">Undisclosed Agency</span><span class="tm-def">本人身份不公开，但相对人知道代理人背后有本人存在。</span></div>
+            <div class="term-mini"><span class="tm-cn">表见代理</span><span class="tm-en">Apparent Authority</span><span class="tm-def">无权代理但有合理外观使相对人善意信赖其有代理权的情形。</span></div>
+            <div class="term-mini"><span class="tm-cn">有限责任公司</span><span class="tm-en">Limited Liability Company</span><span class="tm-def">股东以其出资额为限对公司债务承担责任的公司形式。</span></div>
+            <div class="term-mini"><span class="tm-cn">股份有限公司</span><span class="tm-en">Joint Stock Company</span><span class="tm-def">注册资本划分为等额股份，可公开发行股票的公司形式。</span></div>
+            <div class="term-mini"><span class="tm-cn">法人人格</span><span class="tm-en">Legal Personality</span><span class="tm-def">公司作为独立法律主体，可独立享有权利、承担义务。</span></div>
+            <div class="term-mini"><span class="tm-cn">揭开公司面纱</span><span class="tm-en">Piercing the Corporate Veil</span><span class="tm-def">公司被滥用以逃避债务时，法院判令股东对公司债务直接担责。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m9">
+        <summary><span class="d-num">09</span><span class="d-title">知识产权国际保护</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>保护对象：专利、商标、著作权（版权）、商业秘密。</li>
+            <li>核心国际公约：《保护工业产权巴黎公约》（专利、商标）、《保护文学艺术作品伯尔尼公约》（版权）、TRIPS协议（WTO框架下知识产权最低保护标准）。</li>
+            <li>TRIPS两大基本原则：国民待遇原则（给予外国人不低于本国国民的待遇）、最惠国待遇原则（给予任一成员的优惠待遇自动给予所有成员）。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">专利</span><span class="tm-en">Patent</span><span class="tm-def">对发明创造在一定期限内授予的独占实施权。</span></div>
+            <div class="term-mini"><span class="tm-cn">商标</span><span class="tm-en">Trademark</span><span class="tm-def">用于区分商品/服务来源的标志，受注册保护。</span></div>
+            <div class="term-mini"><span class="tm-cn">著作权</span><span class="tm-en">Copyright</span><span class="tm-def">对文学、艺术、科学作品依法享有的专有权利。</span></div>
+            <div class="term-mini"><span class="tm-cn">商业秘密</span><span class="tm-en">Trade Secret</span><span class="tm-def">不为公众所知、具有商业价值并采取保密措施的信息。</span></div>
+            <div class="term-mini"><span class="tm-cn">巴黎公约</span><span class="tm-en">Paris Convention</span><span class="tm-def">规范专利、商标等工业产权国际保护的基础公约。</span></div>
+            <div class="term-mini"><span class="tm-cn">伯尔尼公约</span><span class="tm-en">Berne Convention</span><span class="tm-def">规范文学艺术作品著作权国际保护的基础公约。</span></div>
+            <div class="term-mini"><span class="tm-cn">TRIPS协议</span><span class="tm-en">TRIPS Agreement</span><span class="tm-def">WTO框架下规定知识产权最低保护标准的协议。</span></div>
+            <div class="term-mini"><span class="tm-cn">国民待遇</span><span class="tm-en">National Treatment</span><span class="tm-def">给予外国人不低于本国国民的待遇。</span></div>
+            <div class="term-mini"><span class="tm-cn">最惠国待遇</span><span class="tm-en">Most-Favoured-Nation (MFN)</span><span class="tm-def">给予任一成员的优惠待遇须自动给予所有成员。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m10">
+        <summary><span class="d-num">10</span><span class="d-title">产品责任法</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>归责原则由传统过错责任发展为严格责任：只要产品存在缺陷并造成损害，生产者无论有无过错均应担责。</li>
+            <li>产品缺陷主要分三类：设计缺陷、制造缺陷、警示缺陷（未尽合理警示说明义务）。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">严格责任</span><span class="tm-en">Strict Liability</span><span class="tm-def">无需证明生产者有过错，只要产品有缺陷致害即可担责。</span></div>
+            <div class="term-mini"><span class="tm-cn">产品缺陷</span><span class="tm-en">Product Defect</span><span class="tm-def">产品不具备应有的安全性，包括设计、制造、警示三类缺陷。</span></div>
+            <div class="term-mini"><span class="tm-cn">警示缺陷</span><span class="tm-en">Failure to Warn</span><span class="tm-def">生产者未对产品潜在危险尽到合理警示说明义务。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m11">
+        <summary><span class="d-num">11</span><span class="d-title">国际商事争议解决（仲裁与诉讼）</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>解决方式由柔到刚：协商→调解→仲裁→诉讼。</li>
+            <li>仲裁优势：一裁终局、保密性强、专业性强；裁决依1958年《纽约公约》可在150多个缔约国间被承认与执行，跨境执行力通常优于法院判决。</li>
+            <li>仲裁需以双方自愿订立的仲裁协议为前提；常见机构包括国际商会仲裁院（ICC）、中国国际经济贸易仲裁委员会（CIETAC）、新加坡国际仲裁中心（SIAC）、伦敦国际仲裁院（LCIA）。</li>
+            <li>诉讼需先解决管辖权与法律适用（冲突法规则）问题；外国法院判决的跨境承认执行通常比仲裁裁决更困难。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">仲裁协议</span><span class="tm-en">Arbitration Agreement</span><span class="tm-def">双方自愿将争议提交仲裁解决的书面约定，是仲裁管辖的前提。</span></div>
+            <div class="term-mini"><span class="tm-cn">一裁终局</span><span class="tm-en">Final and Binding Award</span><span class="tm-def">仲裁裁决一经作出即生效，当事人不能就同一争议再诉。</span></div>
+            <div class="term-mini"><span class="tm-cn">纽约公约</span><span class="tm-en">New York Convention (1958)</span><span class="tm-def">规定仲裁裁决跨境承认与执行的核心国际公约。</span></div>
+            <div class="term-mini"><span class="tm-cn">国际商会仲裁院</span><span class="tm-en">ICC International Court of Arbitration</span><span class="tm-def">总部位于巴黎，是国际商事仲裁最具影响力的机构之一。</span></div>
+            <div class="term-mini"><span class="tm-cn">贸仲委</span><span class="tm-en">CIETAC</span><span class="tm-def">中国国际经济贸易仲裁委员会，中国受理涉外商事仲裁的主要机构。</span></div>
+            <div class="term-mini"><span class="tm-cn">管辖权</span><span class="tm-en">Jurisdiction</span><span class="tm-def">法院/仲裁机构受理并审理某一案件的权力。</span></div>
+            <div class="term-mini"><span class="tm-cn">判决的承认与执行</span><span class="tm-en">Recognition and Enforcement of Judgments</span><span class="tm-def">一国法院判决在他国获得承认并被强制执行的程序。</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="dossier" id="m12">
+        <summary><span class="d-num">12</span><span class="d-title">WTO法律制度</span><span class="d-chevron">▾</span></summary>
+        <div class="d-body">
+          <ul class="points">
+            <li>三大支柱协定：GATT（货物贸易/关税与贸易总协定）、GATS（服务贸易总协定）、TRIPS（知识产权协定）。</li>
+            <li>两大基本原则贯穿全部协定：最惠国待遇（MFN）、国民待遇（National Treatment），共同构成"非歧视原则"。</li>
+            <li>争端解决机制（DSU）：磋商→专家组审理→上诉机构复审→裁决执行，具有准司法性和强制约束力，是WTO区别于一般国际组织的核心机制。</li>
+          </ul>
+          <div class="term-table">
+            <div class="term-mini"><span class="tm-cn">GATT</span><span class="tm-en">General Agreement on Tariffs and Trade</span><span class="tm-def">规范货物贸易、削减关税壁垒的基础协定。</span></div>
+            <div class="term-mini"><span class="tm-cn">GATS</span><span class="tm-en">General Agreement on Trade in Services</span><span class="tm-def">规范跨境服务贸易自由化的协定。</span></div>
+            <div class="term-mini"><span class="tm-cn">非歧视原则</span><span class="tm-en">Non-discrimination Principle</span><span class="tm-def">由最惠国待遇与国民待遇共同构成，是WTO最核心的原则。</span></div>
+            <div class="term-mini"><span class="tm-cn">专家组</span><span class="tm-en">Panel</span><span class="tm-def">受理具体贸易争端、作出初审报告的临时性审理机构。</span></div>
+            <div class="term-mini"><span class="tm-cn">上诉机构</span><span class="tm-en">Appellate Body</span><span class="tm-def">对专家组报告进行法律审查的常设复审机构。</span></div>
+            <div class="term-mini"><span class="tm-cn">争端解决机制</span><span class="tm-en">DSU</span><span class="tm-def">WTO处理成员间贸易争端的准司法程序，具有强制约束力。</span></div>
+          </div>
+        </div>
+      </details>
+
+    </section>
+
+    <section id="glossary">
+      <div class="section-head"><h2>全量术语库</h2><span class="tag">searchable</span></div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="搜索术语，支持中文 / 英文，如 CISG、信用证、提单..." oninput="filterTerms()">
+        <div class="search-count" id="searchCount"></div>
+      </div>
+      <div id="glossaryContent"></div>
+    </section>
+
+  </main>
+</div>
+
+<footer>国际商法复习卷宗 · 按模块顺序复习一遍，再用术语库做最后的快速过一遍</footer>
+
+<script>
+function toggleAll(open){
+  document.querySelectorAll('.dossier').forEach(function(d){ d.open = open; });
+}
+
+var glossaryData = [
+  {group:'01 基础理论', cls:'indigo', items:[
+    ['国际条约','Treaty / Convention','国家间就商事规则达成的书面协议'],
+    ['国际惯例','International Custom','长期商业实践形成的不成文规则'],
+    ['大陆法系','Civil Law System','以成文法典为核心的法律体系'],
+    ['普通法系','Common Law System','以判例法为核心的法律体系'],
+    ['遵循先例','Stare Decisis','下级法院遵循上级法院已有判例'],
+    ['准据法','Applicable Law','最终用来裁判涉外关系的法律'],
+    ['意思自治原则','Party Autonomy','当事人可自由约定适用法律'],
+    ['冲突法','Conflict of Laws','确定涉外案件应适用哪国法律']
+  ]},
+  {group:'02 货物买卖（CISG）', cls:'teal', items:[
+    ['CISG','CISG Convention','联合国国际货物销售合同公约'],
+    ['要约','Offer','内容确定的订约意思表示'],
+    ['承诺','Acceptance','受要约人同意要约的意思表示'],
+    ['反要约','Counter-offer','对要约实质性变更视为新要约'],
+    ['实质性变更','Material Alteration','涉及价格付款质量等的变更'],
+    ['根本违约','Fundamental Breach','使对方实质丧失订约期望'],
+    ['预期违约','Anticipatory Breach','履行期前明显将不履行'],
+    ['风险转移','Passing of Risk','货物意外灭失风险转移时点'],
+    ['损害赔偿','Damages','对守约方损失的金钱赔偿'],
+    ['可预见性规则','Foreseeability Rule','赔偿以应预见损失为限'],
+    ['宣告合同无效','Avoidance of Contract','因根本违约解除合同'],
+    ['实际履行','Specific Performance','要求继续履行合同义务'],
+    ['减价','Price Reduction','货不符约时按比例降价'],
+    ['不可抗力','Exemption (Force Majeure)','第79条规定的免责事由']
+  ]},
+  {group:'03 贸易术语（Incoterms）', cls:'teal', items:[
+    ['EXW','Ex Works','工厂交货，卖方风险费用最小'],
+    ['FCA','Free Carrier','货交承运人'],
+    ['FAS','Free Alongside Ship','装运港船边交货'],
+    ['FOB','Free On Board','装运港船上交货'],
+    ['CFR','Cost and Freight','成本加运费'],
+    ['CIF','Cost, Insurance and Freight','成本保险费加运费'],
+    ['CPT','Carriage Paid To','运费付至'],
+    ['CIP','Carriage and Insurance Paid To','运费保险费付至'],
+    ['DAP','Delivered at Place','目的地交货未卸货'],
+    ['DPU','Delivered at Place Unloaded','目的地卸货后交货'],
+    ['DDP','Delivered Duty Paid','完税后交货，卖方责任最大']
+  ]},
+  {group:'04 国际货物运输法', cls:'teal', items:[
+    ['提单','Bill of Lading (B/L)','收据+合同证明+物权凭证'],
+    ['物权凭证','Document of Title','持单即推定有提货权'],
+    ['海牙规则','Hague Rules (1924)','最早的海运统一公约'],
+    ['海牙维斯比规则','Hague-Visby Rules (1968)','提高赔偿责任限额'],
+    ['汉堡规则','Hamburg Rules (1978)','取消航海过失免责'],
+    ['鹿特丹规则','Rotterdam Rules (2008)','尚未生效门到门规则'],
+    ['航海过失免责','Nautical Fault Exception','航行管船过失可免责'],
+    ['蒙特利尔公约','Montreal Convention (1999)','统一航空运输责任规则'],
+    ['多式联运','Multimodal Transport','一个经营人完成全程运输']
+  ]},
+  {group:'05 货物运输保险法', cls:'teal', items:[
+    ['保险利益原则','Insurable Interest','须有法律承认的利益关系'],
+    ['最大诚信原则','Utmost Good Faith','须如实告知重要事实'],
+    ['近因原则','Proximate Cause','以最直接有效原因判断担责'],
+    ['补偿原则','Principle of Indemnity','赔偿不超过实际损失'],
+    ['平安险','FPA','保障范围最窄的基本险别'],
+    ['水渍险','WA / WPA','含自然灾害部分损失'],
+    ['一切险','All Risks','承保范围最广的险别'],
+    ['协会货物条款','Institute Cargo Clauses','2009版A/B/C三档条款'],
+    ['共同海损','General Average','为共同安全所致损失由各方分摊'],
+    ['单独海损','Particular Average','某一方单独遭受的局部损失']
+  ]},
+  {group:'06 支付与结算法', cls:'teal', items:[
+    ['电汇','T/T','最常见的汇付方式'],
+    ['托收','Collection (URC522)','通过银行收取货款'],
+    ['付款交单','D/P','先付款后放单'],
+    ['承兑交单','D/A','先承兑后放单，本质赊销'],
+    ['信用证','Letter of Credit (UCP600)','开证行有条件付款承诺'],
+    ['开证行','Issuing Bank','承担第一性付款责任'],
+    ['通知行','Advising Bank','转交并核实信用证'],
+    ['保兑行','Confirming Bank','加具自身付款保证'],
+    ['议付行','Negotiating Bank','买入单据提前垫付货款'],
+    ['独立抽象性原则','Doctrine of Independence','独立于基础贸易合同'],
+    ['单证相符原则','Strict Compliance','只审单据表面是否相符']
+  ]},
+  {group:'07 票据法', cls:'teal', items:[
+    ['汇票','Bill of Exchange / Draft','命令付款人无条件支付'],
+    ['本票','Promissory Note','出票人自己承诺付款'],
+    ['支票','Cheque','以银行为付款人的即期汇票'],
+    ['出票','Issue','签发票据并交付'],
+    ['背书','Endorsement','转让票据权利的行为'],
+    ['承兑','Acceptance','承诺到期无条件付款'],
+    ['善意持票人','Holder in Due Course','不受前手抗辩影响'],
+    ['票据无因性','Negotiability','票据权利与基础交易分离']
+  ]},
+  {group:'08 代理法与公司法', cls:'indigo', items:[
+    ['显名代理','Disclosed Agency','本人身份完全公开'],
+    ['隐名代理','Undisclosed Agency','本人身份不公开但对方知情'],
+    ['表见代理','Apparent Authority','合理外观使对方善意信赖'],
+    ['有限责任公司','Limited Liability Company','股东以出资额为限担责'],
+    ['股份有限公司','Joint Stock Company','资本划分为等额股份'],
+    ['法人人格','Legal Personality','独立享有权利承担义务'],
+    ['揭开公司面纱','Piercing the Corporate Veil','股东对公司债务直接担责']
+  ]},
+  {group:'09 知识产权国际保护', cls:'indigo', items:[
+    ['专利','Patent','对发明创造的独占实施权'],
+    ['商标','Trademark','区分商品来源的标志'],
+    ['著作权','Copyright','对文艺科学作品的专有权'],
+    ['商业秘密','Trade Secret','不为公众所知的有价值信息'],
+    ['巴黎公约','Paris Convention','工业产权国际保护基础公约'],
+    ['伯尔尼公约','Berne Convention','著作权国际保护基础公约'],
+    ['TRIPS协议','TRIPS Agreement','知识产权最低保护标准'],
+    ['国民待遇','National Treatment','不低于本国国民的待遇'],
+    ['最惠国待遇','MFN Treatment','优惠待遇自动给予所有成员']
+  ]},
+  {group:'10 产品责任法', cls:'indigo', items:[
+    ['严格责任','Strict Liability','无需证明过错即可担责'],
+    ['产品缺陷','Product Defect','产品不具备应有安全性'],
+    ['警示缺陷','Failure to Warn','未尽合理警示说明义务']
+  ]},
+  {group:'11 仲裁与诉讼', cls:'indigo', items:[
+    ['仲裁协议','Arbitration Agreement','双方自愿提交仲裁的约定'],
+    ['一裁终局','Final and Binding Award','裁决一经作出即生效'],
+    ['纽约公约','New York Convention (1958)','仲裁裁决跨境承认执行公约'],
+    ['国际商会仲裁院','ICC Court of Arbitration','巴黎，国际商事仲裁机构'],
+    ['贸仲委','CIETAC','中国国际经济贸易仲裁委员会'],
+    ['管辖权','Jurisdiction','受理审理案件的权力'],
+    ['判决的承认与执行','Recognition and Enforcement','他国法院判决获承认执行']
+  ]},
+  {group:'12 WTO法律制度', cls:'indigo', items:[
+    ['GATT','General Agreement on Tariffs and Trade','关税与贸易总协定'],
+    ['GATS','General Agreement on Trade in Services','服务贸易总协定'],
+    ['非歧视原则','Non-discrimination Principle','最惠国待遇+国民待遇'],
+    ['专家组','Panel','受理争端的初审机构'],
+    ['上诉机构','Appellate Body','对专家组报告法律复审'],
+    ['争端解决机制','DSU','WTO准司法争端解决程序']
+  ]}
+];
+
+function renderGlossary(){
+  var container = document.getElementById('glossaryContent');
+  var html = '';
+  glossaryData.forEach(function(g){
+    html += '<div class="glossary-group '+g.cls+'" data-group="'+g.group+'">';
+    html += '<h3>'+g.group+'<span class="gtag">'+g.items.length+' 条</span></h3>';
+    html += '<div class="term-grid">';
+    g.items.forEach(function(it){
+      var search = (it[0]+it[1]+it[2]).toLowerCase();
+      html += '<div class="term-card" data-search="'+search+'">';
+      html += '<span class="tc-cn">'+it[0]+'</span>';
+      html += '<span class="tc-en">'+it[1]+'</span>';
+      html += '<span class="tc-def">'+it[2]+'</span>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+  container.innerHTML = html;
+}
+renderGlossary();
+
+function filterTerms(){
+  var q = document.getElementById('searchInput').value.trim().toLowerCase();
+  var cards = document.querySelectorAll('.term-card');
+  var visible = 0;
+  cards.forEach(function(c){
+    var match = q === '' || c.getAttribute('data-search').indexOf(q) !== -1;
+    c.style.display = match ? '' : 'none';
+    if(match) visible++;
+  });
+  document.querySelectorAll('.glossary-group').forEach(function(g){
+    var anyVisible = Array.prototype.some.call(g.querySelectorAll('.term-card'), function(c){
+      return c.style.display !== 'none';
+    });
+    g.style.display = anyVisible ? '' : 'none';
+  });
+  document.getElementById('searchCount').textContent = q ? ('匹配 '+visible+' 条术语') : '';
+}
+</script>
+
+</body>
+</html>
